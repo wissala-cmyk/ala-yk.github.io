@@ -1,0 +1,375 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>School Things & Colors 🎒🎨</title>
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka+One&family=Tajawal:wght@700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            user-select: none;
+        }
+
+        body {
+            font-family: 'Tajawal', sans-serif;
+            background: linear-gradient(135deg, #a8edf0 0%, #fed6e3 100%);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 20px;
+        }
+
+        header {
+            text-align: center;
+            margin-bottom: 20px;
+        }
+
+        h1 {
+            font-family: 'Fredoka One', cursive;
+            color: #2d3436;
+            font-size: 2.2rem;
+            margin-bottom: 5px;
+        }
+
+        p.subtitle {
+            color: #636e72;
+            font-size: 1.1rem;
+        }
+
+        .mode-switch {
+            display: flex;
+            gap: 12px;
+            margin-bottom: 25px;
+        }
+
+        .tab-btn {
+            background: #FFF;
+            border: none;
+            padding: 12px 22px;
+            border-radius: 25px;
+            font-family: 'Tajawal', sans-serif;
+            font-size: 1.1rem;
+            font-weight: bold;
+            color: #555;
+            cursor: pointer;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+            transition: all 0.3s ease;
+        }
+
+        .tab-btn.active {
+            background: #ff7675;
+            color: #FFF;
+            transform: scale(1.05);
+            box-shadow: 0 6px 15px rgba(255, 118, 117, 0.4);
+        }
+
+        .section-container {
+            width: 100%;
+            max-width: 650px;
+            display: none;
+        }
+
+        .section-container.active {
+            display: block;
+        }
+
+        .card {
+            background: #FFF;
+            border-radius: 25px;
+            padding: 25px;
+            text-align: center;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+        }
+
+        .item-visual {
+            width: 120px;
+            height: 120px;
+            margin: 15px auto;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .item-visual svg {
+            width: 100%;
+            height: 100%;
+            filter: drop-shadow(0px 5px 5px rgba(0,0,0,0.15));
+        }
+
+        .dialog-box {
+            background: #F8F9FA;
+            border-radius: 15px;
+            padding: 15px;
+            margin: 15px 0;
+            border: 2px dashed #DFE6E9;
+        }
+
+        .question-text {
+            font-family: 'Fredoka One', cursive;
+            font-size: 1.4rem;
+            color: #0984e3;
+            margin-bottom: 8px;
+        }
+
+        .answer-text {
+            font-family: 'Fredoka One', cursive;
+            font-size: 1.5rem;
+            color: #00b894;
+        }
+
+        .sound-btn {
+            background: #ff7675;
+            color: white;
+            border: none;
+            width: 65px;
+            height: 65px;
+            border-radius: 50%;
+            font-size: 1.8rem;
+            cursor: pointer;
+            margin: 10px auto;
+            box-shadow: 0 5px 15px rgba(255, 118, 117, 0.4);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .options-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 15px;
+            margin-top: 20px;
+        }
+
+        .opt-btn {
+            background: #F8F9FA;
+            border: 2px solid #E9ECEF;
+            padding: 15px;
+            border-radius: 15px;
+            font-family: 'Fredoka One', cursive;
+            font-size: 1.2rem;
+            color: #2D3436;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .opt-btn:hover {
+            background: #E9ECEF;
+            transform: scale(1.02);
+        }
+
+        .nav-btn {
+            background: #0984e3;
+            color: white;
+            border: none;
+            padding: 10px 25px;
+            border-radius: 20px;
+            font-family: 'Tajawal', sans-serif;
+            font-size: 1.1rem;
+            cursor: pointer;
+            margin-top: 15px;
+        }
+
+        .score-box {
+            margin-top: 20px;
+            font-size: 1.2rem;
+            font-weight: bold;
+            color: #00b894;
+        }
+
+        @media (max-width: 500px) {
+            .options-grid { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>School Things & Colors 🎒🎨</h1>
+        <p class="subtitle">السؤال والجواب عن الأدوات المدرسية وألوانها بالإنجليزية</p>
+    </header>
+
+    <div class="mode-switch">
+        <button class="tab-btn active" onclick="switchMode('learn')">📖 تعلم المحادثة</button>
+        <button class="tab-btn" onclick="switchMode('quiz')">🎮 اختبر نفسك</button>
+    </div>
+
+    <!-- قسم تعلم المحادثة -->
+    <main id="learn-section" class="section-container active">
+        <div class="card">
+            <div id="learn-visual" class="item-visual"></div>
+            
+            <div class="dialog-box">
+                <div class="question-text" id="learn-q">What is it?</div>
+                <div class="answer-text" id="learn-a">It's a blue pencil.</div>
+            </div>
+
+            <button class="sound-btn" onclick="speakDialog()">🔊</button>
+            <br>
+            <button class="nav-btn" onclick="nextLearnItem()">التالي ➡</button>
+        </div>
+    </main>
+
+    <!-- قسم التمرين والتحدي -->
+    <main id="quiz-section" class="section-container">
+        <div class="card">
+            <div class="question-text">Look and Answer:</div>
+            <div id="quiz-visual" class="item-visual"></div>
+            <div class="question-text">What is it?</div>
+            
+            <div class="options-grid" id="options-grid"></div>
+            
+            <div class="score-box">النقاط: <span id="score">0</span> ⭐</div>
+        </div>
+    </main>
+
+    <script>
+        // دالة لتوليد رسومات SVG ملونة ديناميكياً بحسب اللون المطلوب
+        function getSVG(type, colorHex) {
+            if (type === 'pencil') {
+                return `<svg viewBox="0 0 100 100">
+                    <path d="M20 80 L35 85 L80 35 L65 20 Z" fill="${colorHex}" />
+                    <path d="M15 85 L20 80 L35 85 Z" fill="#fdb973" />
+                    <path d="M10 90 L15 85 L20 90 Z" fill="#2d3436" />
+                    <path d="M80 35 L65 20 L72 13 L87 28 Z" fill="#ff7675" />
+                </svg>`;
+            } else if (type === 'book') {
+                return `<svg viewBox="0 0 100 100">
+                    <rect x="20" y="15" width="60" height="70" rx="5" fill="${colorHex}" />
+                    <rect x="15" y="15" width="10" height="70" rx="2" fill="#dfe6e9" />
+                    <line x1="35" y1="35" x2="65" y2="35" stroke="#ffffff" stroke-width="4" stroke-linecap="round"/>
+                    <line x1="35" y1="50" x2="65" y2="50" stroke="#ffffff" stroke-width="4" stroke-linecap="round"/>
+                </svg>`;
+            } else if (type === 'schoolbag') {
+                return `<svg viewBox="0 0 100 100">
+                    <rect x="20" y="30" width="60" height="55" rx="10" fill="${colorHex}" />
+                    <path d="M35 30 C 35 15, 65 15, 65 30" fill="none" stroke="${colorHex}" stroke-width="6"/>
+                    <rect x="30" y="50" width="40" height="25" rx="5" fill="#ffffff" opacity="0.3"/>
+                </svg>`;
+            } else if (type === 'eraser') {
+                return `<svg viewBox="0 0 100 100">
+                    <polygon points="20,60 50,20 80,40 50,80" fill="${colorHex}" />
+                    <polygon points="35,70 50,80 80,40 65,30" fill="#dfe6e9" opacity="0.8"/>
+                </svg>`;
+            } else if (type === 'ruler') {
+                return `<svg viewBox="0 0 100 100">
+                    <rect x="15" y="35" width="70" height="30" rx="3" fill="${colorHex}" transform="rotate(-15 50 50)"/>
+                    <line x1="25" y1="40" x2="25" y2="50" stroke="#ffffff" stroke-width="2" transform="rotate(-15 50 50)"/>
+                    <line x1="35" y1="40" x2="35" y2="50" stroke="#ffffff" stroke-width="2" transform="rotate(-15 50 50)"/>
+                    <line x1="45" y1="40" x2="45" y2="55" stroke="#ffffff" stroke-width="2" transform="rotate(-15 50 50)"/>
+                    <line x1="55" y1="40" x2="55" y2="50" stroke="#ffffff" stroke-width="2" transform="rotate(-15 50 50)"/>
+                    <line x1="65" y1="40" x2="65" y2="50" stroke="#ffffff" stroke-width="2" transform="rotate(-15 50 50)"/>
+                </svg>`;
+            }
+        }
+
+        const schoolItems = [
+            { type: "pencil", colorName: "blue", hex: "#0984e3", q: "What is it?", a: "It's a blue pencil." },
+            { type: "book", colorName: "red", hex: "#d63031", q: "What is it?", a: "It's a red book." },
+            { type: "schoolbag", colorName: "green", hex: "#00b894", q: "What is it?", a: "It's a green schoolbag." },
+            { type: "eraser", colorName: "pink", hex: "#fd79a8", q: "What is it?", a: "It's a pink eraser." },
+            { type: "ruler", colorName: "yellow", hex: "#f1c40f", q: "What is it?", a: "It's a yellow ruler." },
+            { type: "pencil", colorName: "purple", hex: "#6c5ce7", q: "What is it?", a: "It's a purple pencil." },
+            { type: "book", colorName: "orange", hex: "#e67e22", q: "What is it?", a: "It's an orange book." }
+        ];
+
+        let learnIndex = 0;
+        let quizIndex = 0;
+        let score = 0;
+
+        function speak(text) {
+            window.speechSynthesis.cancel();
+            const utterance = new SpeechSynthesisUtterance(text);
+            utterance.lang = 'en-US';
+            utterance.rate = 0.85;
+            window.speechSynthesis.speak(utterance);
+        }
+
+        // --- قسم التعلم ---
+        function updateLearnCard() {
+            const item = schoolItems[learnIndex];
+            document.getElementById('learn-visual').innerHTML = getSVG(item.type, item.hex);
+            document.getElementById('learn-q').innerText = item.q;
+            document.getElementById('learn-a').innerText = item.a;
+        }
+
+        function speakDialog() {
+            const item = schoolItems[learnIndex];
+            speak(item.q);
+            setTimeout(() => speak(item.a), 1200);
+        }
+
+        function nextLearnItem() {
+            learnIndex = (learnIndex + 1) % schoolItems.length;
+            updateLearnCard();
+            speakDialog();
+        }
+
+        // --- قسم التمارين ---
+        function loadQuizRound() {
+            quizIndex = Math.floor(Math.random() * schoolItems.length);
+            const target = schoolItems[quizIndex];
+
+            document.getElementById('quiz-visual').innerHTML = getSVG(target.type, target.hex);
+            setTimeout(() => speak("What is it?"), 300);
+
+            let options = [target.a];
+            while(options.length < 4) {
+                let rand = schoolItems[Math.floor(Math.random() * schoolItems.length)].a;
+                if(!options.includes(rand)) options.push(rand);
+            }
+            options.sort(() => Math.random() - 0.5);
+
+            const optionsGrid = document.getElementById('options-grid');
+            optionsGrid.innerHTML = '';
+
+            options.forEach(opt => {
+                const btn = document.createElement('button');
+                btn.className = 'opt-btn';
+                btn.innerText = opt;
+                btn.onclick = () => checkQuizChoice(opt, target.a, btn);
+                optionsGrid.appendChild(btn);
+            });
+        }
+
+        function checkQuizChoice(selected, correct, btn) {
+            if(selected === correct) {
+                btn.style.background = '#2ECC71';
+                btn.style.color = '#FFF';
+                speak("Great job! " + correct);
+                score += 10;
+                document.getElementById('score').innerText = score;
+                setTimeout(loadQuizRound, 1500);
+            } else {
+                btn.style.background = '#E74C3C';
+                btn.style.color = '#FFF';
+                speak("Try again");
+                setTimeout(() => {
+                    btn.style.background = '#F8F9FA';
+                    btn.style.color = '#2D3436';
+                }, 800);
+            }
+        }
+
+        function switchMode(mode) {
+            document.querySelectorAll('.tab-btn').forEach(btn => btn.classList.remove('active'));
+            document.querySelectorAll('.section-container').forEach(sec => sec.classList.remove('active'));
+
+            if(mode === 'learn') {
+                document.querySelectorAll('.tab-btn')[0].classList.add('active');
+                document.getElementById('learn-section').classList.add('active');
+            } else {
+                document.querySelectorAll('.tab-btn')[1].classList.add('active');
+                document.getElementById('quiz-section').classList.add('active');
+                loadQuizRound();
+            }
+        }
+
+        // التشغيل المبدئي
+        updateLearnCard();
+    </script>
+</body>
+</html>
